@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Semantic Vers
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-20
+
+### Changed
+- Retail interface 120107 (12.1.7)
+- Vendor currencies from `C_MerchantFrame.GetMerchantCurrencies` (`GetMerchantCurrencies` is deprecated)
+
+### Fixed
+- Releases reach CurseForge: the packager uploads there itself, like to Wago
+
 ## [0.2.0] - 2026-11-06
 
 ### Added

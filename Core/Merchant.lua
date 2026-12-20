@@ -74,8 +74,7 @@ end
 -- A currency cost may come without a link; it is then one of the vendor's currencies
 -- with the same name or icon.
 local function currencyByNameOrIcon(name, texture)
-    if not GetMerchantCurrencies then return nil end
-    for _, id in ipairs({ GetMerchantCurrencies() }) do
+    for _, id in ipairs(C_MerchantFrame.GetMerchantCurrencies() or {}) do
         local info = C_CurrencyInfo.GetCurrencyInfo(id)
         if info and ((name and info.name == name) or (texture and info.iconFileID == texture)) then return id end
     end
@@ -216,7 +215,7 @@ function Merchant.Dump()
     local guid = UnitGUID("npc")
     Addon.Print(("npc %s, guid usable=%s, key=%s, entries=%d, currencies=%s"):format(
         tostring(UnitName("npc")), tostring(Addon.Usable(guid)), tostring(vendorKey()), GetMerchantNumItems(),
-        table.concat({ tostringall(GetMerchantCurrencies and GetMerchantCurrencies()) }, ",")))
+        table.concat(C_MerchantFrame.GetMerchantCurrencies() or {}, ",")))
     for i = 1, math.min(GetMerchantNumItems(), 8) do
         local info = itemInfo(i) or {}
         local parts = { ("#%d %s ext=%s id=%s"):format(i, tostring(info.name), tostring(info.hasExtendedCost),
